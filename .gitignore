@@ -1,28 +1,49 @@
-# Node.js & frontend
+# ========================
+# Node.js & Frontend
+# ========================
 node_modules/
-.env
 dist/
 build/
+.env
+.env.local
+.cache/
+.vite/
+coverage/
 
-# Python-related
+# ========================
+# Python & ML
+# ========================
 __pycache__/
-*.pyc
-
-# ML model & scaler files
-scalers/
-model/
+*.py[cod]
+*.so
+*.pyd
+*.dll
+*.npy
+*.npz
 *.joblib
 *.h5
+*.ckpt
+*.pth
 
-# System files
+# Ignore folders for models/scalers
+scalers/
+model/
+.venv/
+venv/
+*.log
+
+# ========================
+# System Files
+# ========================
 .DS_Store
 Thumbs.db
 
-# .gitignore
-*.npy
-.venv/
-__pycache__/
-*.pyd
-*.dll
-*.joblib
-*.h5
+# ========================
+# Git specific
+# ========================
+*.swp
+*.swo
+*.bak
+*.tmp
+*.orig
+*.rej

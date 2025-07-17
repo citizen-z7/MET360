@@ -17,3 +17,12 @@ model/
 # System files
 .DS_Store
 Thumbs.db
+
+# .gitignore
+*.npy
+.venv/
+__pycache__/
+*.pyd
+*.dll
+*.joblib
+*.h5

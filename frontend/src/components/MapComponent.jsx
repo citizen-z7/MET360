@@ -10,7 +10,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl: require('leaflet/dist/images/marker-shadow.png'),
 });
 
-const MapComponent = ({ airports, onMarkerClick }) => {
+const MapComponent = ({ airports = [], onMarkerClick, centerAndZoom = false }) => {
   const mapRef = useRef(null);
   const markersRef = useRef([]);
   const [isMapReady, setIsMapReady] = useState(false);
@@ -31,46 +31,63 @@ const MapComponent = ({ airports, onMarkerClick }) => {
   }, [isMapReady]);
 
   useEffect(() => {
-    if (!mapRef.current || !airports || airports.length === 0) return;
+    if (!mapRef.current || !Array.isArray(airports) || airports.length === 0) return;
 
     const map = mapRef.current;
 
-    // Remove existing markers
+    // Clear previous markers
     markersRef.current.forEach(({ marker }) => map.removeLayer(marker));
     markersRef.current = [];
 
     const bounds = [];
 
     airports.forEach((airport) => {
-      const { lat, lng, airportName, weatherIcon, city } = airport;
-      const coords = [parseFloat(lat), parseFloat(lng)];
+      const lat = parseFloat(airport.lat);
+      const lng = parseFloat(airport.lng);
 
-      const icon = L.icon({
-        iconUrl: `https://openweathermap.org/img/wn/${weatherIcon}@2x.png`,
-        iconSize: [40, 40],
-        iconAnchor: [20, 40],
+      // Skip invalid coordinates
+      if (isNaN(lat) || isNaN(lng)) return;
+
+      const coords = [lat, lng];
+      bounds.push(coords);
+
+      const name = airport.airportName || 'Unknown';
+      const city = airport.city || '';
+      const iconCode = airport.weatherIcon || '01d';
+      const desc = airport.weatherDesc || '';
+
+      const icon = L.divIcon({
+        className: 'custom-weather-icon',
+        html: `
+        <div style="text-align: center;">
+          <img src="https://openweathermap.org/img/wn/${iconCode}@2x.png" style="width: 45px;" />
+          <div style="color: white; font-size: 10px;">${desc}</div>
+        </div>
+      `,
+        iconSize: [50, 60],
+        iconAnchor: [25, 60],
       });
 
       const marker = L.marker(coords, { icon }).addTo(map);
 
       marker.bindPopup(`
-        <strong>${airportName}</strong><br/>
-        ${city}<br/>
-        <img src="https://openweathermap.org/img/wn/${weatherIcon}@2x.png" width="50" />
-      `);
+      <strong>${name}</strong><br/>
+      ${city}<br/>
+      <img src="https://openweathermap.org/img/wn/${iconCode}@2x.png" width="50" />
+    `);
 
       marker.on('click', () => {
         if (onMarkerClick) onMarkerClick(airport);
       });
 
       markersRef.current.push({ marker });
-      bounds.push(coords);
     });
 
-    if (bounds.length > 0) {
+    if (centerAndZoom && bounds.length > 0) {
       map.fitBounds(bounds, { padding: [30, 30] });
     }
-  }, [airports, onMarkerClick]);
+  }, [airports, centerAndZoom]);
+
 
   useEffect(() => {
     setIsMapReady(true);

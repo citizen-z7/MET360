@@ -1,3 +1,4 @@
+// src/pages/StateMap.jsx
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -47,11 +48,10 @@ const StateMap = () => {
         <Text color="red.300">{error}</Text>
       ) : (
         <MapComponent
-          options={{ cluster: true, heatmap: false, realtime: true }}
           airports={airports}
+          centerAndZoom
           onMarkerClick={(airport) => navigate(`/dashboard?id=${airport.id}`)}
         />
-
       )}
     </Box>
   );

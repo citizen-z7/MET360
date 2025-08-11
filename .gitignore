@@ -1,49 +1,93 @@
-# ========================
-# Node.js & Frontend
-# ========================
+# ----------------------
+# Node.js dependencies
+# ----------------------
 node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# ----------------------
+# Build output
+# ----------------------
 dist/
 build/
-.env
-.env.local
-.cache/
-.vite/
-coverage/
+frontend/build/
+backend/build/
 
-# ========================
-# Python & ML
-# ========================
-__pycache__/
-*.py[cod]
-*.so
-*.pyd
-*.dll
-*.npy
-*.npz
-*.joblib
-*.h5
-*.ckpt
-*.pth
-
-# Ignore folders for models/scalers
-scalers/
-model/
-.venv/
-venv/
+# ----------------------
+# Logs & temp files
+# ----------------------
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 *.log
 
-# ========================
-# System Files
-# ========================
+# ----------------------
+# Environment files
+# ----------------------
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ----------------------
+# Python virtual environments
+# ----------------------
+.venv/
+venv/
+ENV/
+
+# ----------------------
+# Python cache
+# ----------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ----------------------
+# Large ML data & models
+# ----------------------
+ml/*.npy
+ml/*.csv
+ml/*.joblib
+ml/*.h5
+ml/*.pkl
+ml/scaler.save
+ml/model/
+ml/scalers/
+ml/processed_s3_files.txt
+ml/airport_timeseries.json
+
+# ----------------------
+# Compiled shared objects
+# ----------------------
+*.so
+*.dll
+
+# ----------------------
+# Archives
+# ----------------------
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# ----------------------
+# Miscellaneous / OS junk
+# ----------------------
 .DS_Store
 Thumbs.db
 
-# ========================
-# Git specific
-# ========================
-*.swp
-*.swo
-*.bak
-*.tmp
-*.orig
-*.rej
+# ----------------------
+# Git / BFG leftovers
+# ----------------------
+..bfg-report/
+MET360.git/
+
+# ----------------------
+# Other project-specific ignores
+# ----------------------
+lambda_function.zip
+package/
+playground-3.mongodb.js

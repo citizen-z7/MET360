@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+// src/pages/MapPage.jsx
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Box, Heading, Text, HStack, VStack, Image, IconButton, useColorMode
@@ -37,9 +38,9 @@ const MapPage = () => {
 
       <Box overflowX="auto" whiteSpace="nowrap" py={2} mb={4}>
         <HStack spacing={4}>
-          {featuredStates.map((state, idx) => (
+          {featuredStates.map((state) => (
             <Box
-              key={idx}
+              key={state.name}
               as="button"
               onClick={() => navigate(`/state/${state.name}`)}
               borderWidth="1px"
@@ -49,6 +50,7 @@ const MapPage = () => {
               bg="gray.700"
               _hover={{ transform: 'scale(1.05)', boxShadow: 'md' }}
               textAlign="center"
+              aria-label={`View airports in ${state.name}`}
             >
               <Image
                 src={state.image}
